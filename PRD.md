@@ -22,8 +22,12 @@ RollCall provides a digital attendance system with:
 
 ### 1. Super Administrator
 - **Role**: System administrator managing multiple schools/organizations
-- **Needs**: Manage tenants, configure domains, monitor system usage
+- **Needs**: Manage tenants, configure domains, monitor system usage, approve organization requests
 - **Access**: Full system access across all tenants
+- **Key Responsibilities**:
+  - Review and approve organization setup requests
+  - Configure approved email domains per organization
+  - Monitor multi-tenant system health
 
 ### 2. Club Organizer
 - **Role**: Club leader/teacher managing a specific club
@@ -51,7 +55,10 @@ RollCall provides a digital attendance system with:
 
 #### Authentication & Authorization
 - Managed authentication via Clerk
-- Domain-based registration (pre-approved school domains)
+- Domain-based auto-approval:
+  - Users with organization's approved domains join automatically
+  - External email addresses require manual approval
+  - Reduces onboarding friction and administration overhead
 - Multiple login options:
   - Email/Password
   - Google OAuth (for Google Workspace schools)
@@ -62,6 +69,13 @@ RollCall provides a digital attendance system with:
 
 #### Organization Management
 - Multi-tenant architecture
+- Organization creation (Super Admin only)
+- Organization request feature for self-service setup
+- Domain-based auto-approval system:
+  - Organizations provide list of approved email domains
+  - Users with approved domains auto-join upon registration
+  - Manual approval for users with external domains
+  - Similar to Slack/enterprise workspace model
 - Organization profile (name, logo, approved domains)
 - Custom URL slugs for organizations
 - Club creation and management
@@ -124,6 +138,24 @@ RollCall provides a digital attendance system with:
   - Generated from initials
   - Selection from curated icon library
   - No custom image uploads (privacy/moderation concerns)
+
+#### Onboarding & Registration Flow
+- **Organization Setup**:
+  - Organizations request setup through public form
+  - Provide organization name, admin contact, and approved email domains
+  - Super Admin reviews and approves request
+  - Organization admin receives setup link
+- **User Registration**:
+  - Users sign up with email address
+  - System checks email domain against organization's approved list
+  - Approved domains: Automatic access to organization
+  - External domains: Placed in approval queue for organization admin
+  - First user with approved domain can become club organizer
+- **Benefits**:
+  - Zero-friction onboarding for approved domains
+  - Similar to Slack, Microsoft Teams, Google Workspace model
+  - Reduces administrative burden
+  - Maintains security through domain control
 
 #### URL Management & Navigation
 - **Friendly URLs with Slugs**:
@@ -285,6 +317,8 @@ RollCall provides a digital attendance system with:
 
 ### In Scope
 - Multi-tenant setup with domain validation
+- Organization request and approval workflow
+- Domain-based auto-approval for registration
 - Clerk authentication integration
 - Custom URL slugs for organizations and clubs
 - Basic club management
