@@ -1,7 +1,7 @@
 # Technology Stack & Architecture
 
 ## Overview
-RollCall follows the same proven architecture as the timetracker application, utilizing Go for the backend, SQLite for data persistence, and a modern HTML-first approach with HTMX for interactivity.
+RollCall utilizes a modern, proven architecture with Go for the backend, SQLite for data persistence, and an HTML-first approach with HTMX for interactivity.
 
 ## Core Technologies
 
@@ -317,21 +317,6 @@ make seed       # Seed development data
 - Playwright for E2E tests
 - Accessibility testing
 - Mobile responsiveness
-
-## Migration from Timetracker
-
-### What We Keep
-- Directory structure
-- Technology stack
-- Build system
-- Development workflow
-- Authentication pattern
-
-### What Changes
-- Domain models
-- Business logic
-- UI/UX design
-- Specific features
 
 ## Future Considerations
 
